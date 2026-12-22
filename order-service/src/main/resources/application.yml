@@ -22,6 +22,16 @@ spring:
         jwt:
           # Spring télécharge /.well-known/openid-configuration puis les clés publiques (JWKS)
           issuer-uri: http://localhost:8180/realms/shopflow
+      client:
+        registration:
+          catalog-client:                 # utilisé par l'intercepteur du RestClient (HttpClientConfig)
+            provider: keycloak
+            client-id: order-service
+            client-secret: order-service-secret   # formation ! en prod : coffre-fort (Vault, secret K8s)
+            authorization-grant-type: client_credentials
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/shopflow
   # --- Jour 3 : Kafka ---
   kafka:
     bootstrap-servers: localhost:9092

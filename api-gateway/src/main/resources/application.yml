@@ -4,6 +4,22 @@ server:
 spring:
   application:
     name: api-gateway
+  # --- Jour 4 : sécurité ---
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: shopflow-gateway
+            client-secret: gateway-secret
+            authorization-grant-type: authorization_code
+            scope: openid,profile,email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/shopflow
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/shopflow
   cloud:
     gateway:
       server:
@@ -23,6 +39,7 @@ spring:
                 - Path=/api/stocks/**
           default-filters:
             - AddResponseHeader=X-Served-By, shopflow-gateway
+            - TokenRelay=                          # Jour 4 : relaie le token de la session vers les services
           globalcors:
             cors-configurations:
               '[/**]':
