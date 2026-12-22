@@ -26,10 +26,13 @@
     <name>ShopFlow :: Parent</name>
 
     <modules>
+        <module>shopflow-events</module>
         <module>discovery-server</module>
         <module>api-gateway</module>
         <module>catalog-service</module>
         <module>order-service</module>
+        <module>inventory-service</module>
+        <module>notification-service</module>
     </modules>
 
     <properties>
@@ -45,6 +48,12 @@
                 <version>${spring-cloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <!-- Jour 3 : version de la lib interne gérée à UN seul endroit -->
+            <dependency>
+                <groupId>com.shopflow</groupId>
+                <artifactId>shopflow-events</artifactId>
+                <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

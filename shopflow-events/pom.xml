@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.shopflow</groupId>
+        <artifactId>shopflow-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <!--
+      Librairie partagée = CONTRAT des événements Kafka (noms de topics + format des messages).
+      Volontairement minuscule : aucune dépendance, aucune logique métier.
+      Débat Jour 3 : lib partagée vs Schema Registry (Avro / JSON Schema).
+    -->
+    <artifactId>shopflow-events</artifactId>
+    <name>ShopFlow :: Events (contrat Kafka)</name>
+    <packaging>jar</packaging>
+</project>
