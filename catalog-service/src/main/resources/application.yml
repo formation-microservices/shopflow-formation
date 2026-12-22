@@ -24,6 +24,21 @@ eureka:
   instance:
     prefer-ip-address: true
 
+# --- Jour 2 : observabilité ---
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true           # /actuator/health/liveness et /readiness (Kubernetes)
+      show-details: always
+  tracing:
+    sampling:
+      probability: 1.0          # formation : 100 % des requêtes tracées (prod : 0.1)
+
 # --- Jour 2 (TP5) : simulation de panne, désactivée par défaut ---
 shopflow:
   chaos:
