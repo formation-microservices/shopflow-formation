@@ -17,3 +17,6 @@ spring:
       enabled: true
 
 # Configuration MÉTIER externalisée (12-factor : surchargeable par variable d'env SHOPFLOW_CATALOG_BASE_URL)
+shopflow:
+  catalog:
+    base-url: http://localhost:8081
