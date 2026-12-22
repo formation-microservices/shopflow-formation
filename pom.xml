@@ -26,6 +26,8 @@
     <name>ShopFlow :: Parent</name>
 
     <modules>
+        <module>discovery-server</module>
+        <module>api-gateway</module>
         <module>catalog-service</module>
         <module>order-service</module>
     </modules>

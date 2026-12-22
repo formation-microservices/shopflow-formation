@@ -15,3 +15,11 @@ spring:
   mvc:
     problemdetails:
       enabled: true             # erreurs au format RFC 9457
+
+# --- Jour 2 : enregistrement dans Eureka ---
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true

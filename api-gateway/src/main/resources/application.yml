@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:                    # Gateway 5.x : nouveau préfixe de configuration
+          routes:
+            - id: catalog
+              uri: lb://catalog-service        # lb:// = résolu via Eureka + load balancing
+              predicates:
+                - Path=/api/products/**
+            - id: orders
+              uri: lb://order-service
+              predicates:
+                - Path=/api/orders/**
+            - id: inventory
+              uri: lb://inventory-service
+              predicates:
+                - Path=/api/stocks/**
+          default-filters:
+            - AddResponseHeader=X-Served-By, shopflow-gateway
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowed-origins: "http://localhost:4200"
+                allowed-methods: [GET, POST, PUT, DELETE, OPTIONS]
+                allowed-headers: "*"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
