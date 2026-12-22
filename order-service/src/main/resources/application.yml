@@ -12,3 +12,8 @@ spring:
     hibernate:
       ddl-auto: update
     open-in-view: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+# Configuration MÉTIER externalisée (12-factor : surchargeable par variable d'env SHOPFLOW_CATALOG_BASE_URL)

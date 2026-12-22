@@ -12,3 +12,6 @@ spring:
     hibernate:
       ddl-auto: update          # formation uniquement ! en prod : Flyway / Liquibase
     open-in-view: false
+  mvc:
+    problemdetails:
+      enabled: true             # erreurs au format RFC 9457
