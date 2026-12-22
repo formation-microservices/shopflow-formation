@@ -1,0 +1,14 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: catalog-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/catalog_db
+    username: shopflow
+    password: shopflow
+  jpa:
+    hibernate:
+      ddl-auto: update          # formation uniquement ! en prod : Flyway / Liquibase
+    open-in-view: false
